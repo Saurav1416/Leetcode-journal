@@ -21,9 +21,8 @@ public:
             fort[i]++;
         }
         
-        int l =0;
-        string ans = s;
-        int r = 0;
+        int l = 0, r = 0;
+        int minLen = INT_MAX, startIdx = 0;
         while( r< s.size()){
             form[s[r]]++;
             while(l<=r && form[s[l]]>fort[s[l]]){
@@ -32,13 +31,15 @@ public:
             }
             
             if( check(form,fort)){
-                flag=1;
-                if (r - l + 1 < ans.size())  
-                    ans = s.substr(l, r - l + 1);
+                
+                if (r - l + 1 < minLen) {
+                    minLen = r - l + 1;
+                    startIdx = l;
+                }
             }
             r++;
         }
-        return flag==1?ans:"";
+        return minLen == INT_MAX ? "" : s.substr(startIdx, minLen);
         
     }
 };
