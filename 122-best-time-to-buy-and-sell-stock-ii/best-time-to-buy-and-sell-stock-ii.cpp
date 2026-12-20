@@ -26,12 +26,30 @@ public:
 
         return dp[t][i] = a;
     }
+
+    // int solve( vector<int>&dp, vector<int>&prices, int  i){
+
+    //     if( i==prices.size()-1) return dp[i ]=0;
+    //     if( dp[i]!=-1) return dp[i];
+
+    //     int a =0;
+    //     for( int j =i+1;j<prices.size();j++){
+
+    //          int nextProfit = solve(dp, prices, j);
+    //     int gain = max(0, prices[j] - prices[i]);
+    //     a = max(a, nextProfit + gain);
+    //     }
+    //     return dp[i]= a;
+    // }
     int maxProfit(vector<int>& prices) {
         int n = prices.size();
 
         vector<vector<int>>dp( 2, vector<int>(n,-1));
 
+        // vector<int>dp( n,-1);
+
        return solve (0, 0, prices,dp);
+    //  return solve(  dp,prices,0);
        
         
     }
